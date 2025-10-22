@@ -1,0 +1,63 @@
+<% layout("/layouts/boilerplate.ejs") %>    <!--Here we have required the ejs-mate template-->
+<div class="row">
+    <div class="col-8 offset-2">      <!--Here we have kept the whole form inside two div's the outer one deals with rows the inner one columns-->
+          <br><br>
+        <h3>Create a New Listing</h3><br>
+
+    <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">        <!--By using this we can upload files-->
+
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input name="listings[title]" placeholder="Enter Title" type="text" class="form-control" required>
+        <div class="valid-feedback">That's a Catchy Title</div>
+      </div>  
+        
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea name="listings[description]" placeholder="Enter Description" class="form-control" required></textarea>
+            <div class="invalid-feedback">Hey enter a Short Description</div>
+        </div>
+
+        <!-- <div class="mb-3">
+            <label for="image" class="form-label">Image</label>
+            <input name="listings[image]" placeholder="Enter Image URL/Link" type="text" class="form-control">
+        </div> -->
+
+         <div class="mb-3">
+            <label for="image" class="form-label">Upload Image</label>
+            <input name="listings[image]"  type="file" class="form-control">
+        </div>
+        
+        <div class="row">              <!--Here also we have kept both the price and country inside a div called row and manipulated the row of each such that they come in the same line-->
+            <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input name="listings[price]" placeholder="Enter Price" type="number" class="form-control" required>
+            <div class="invalid-feedback">Enter a valid Price</div>
+        </div>
+       
+        <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input name="listings[country]" placeholder="Enter Country" type="text" class="form-control" required>
+            <div class="invalid-feedback">Enter the Country buddy</div>
+        </div>
+        </div>
+        
+
+        <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input name="listings[location]" placeholder="Enter Location" type="text" class="form-control" required>
+            <div class="invalid-feedback">Don't you forget the location</div>
+        </div>
+        
+        <br>
+
+        <button class="btn btn-dark add-btn">Add</button><br><br><br><br>
+        
+    </form>
+
+              </body>
+        </html>
+    </div>
+</div>
+
+    

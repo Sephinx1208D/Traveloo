@@ -1,0 +1,172 @@
+<% layout("/layouts/boilerplate.ejs") %>   <!--Here we have required the ejs-mate template-->
+
+   
+    <style>
+
+      #filters{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .filter{
+        text-align: center;
+        margin-right: 2.5rem;
+        margin-top: 2rem;
+        opacity: 0.9;
+      }
+
+      .filter:hover{
+        cursor: pointer;
+        opacity: 0.7;
+      }
+
+      .filter p {
+        font-size: 0.7rem;
+      }
+
+      .tax-info{
+        display: none;
+        opacity: 0.7;
+      }
+
+      .tax-toggle{
+        border : #191970 solid 2px;
+        border-radius: 0.8rem;
+        height: 2.5rem;
+        padding: 0.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        margin-left: 0rem;
+        width: 19rem;
+        padding-left: 2rem;
+        padding-bottom: 2rem;
+      }
+
+    </style>
+
+
+
+  <div id="filters">
+
+      <div class="filter">
+          <div><i class="fa-solid fa-fire fa-xl fa-fw"></i></div>
+          <p>Trending</p>
+      </div>
+
+      <div class="filter">
+          <div><i class="fa-solid fa-bed fa-xl fa-fw"></i></div>
+          <p>Rooms</p>
+      </div>
+
+      <div class="filter">
+          <div><i class="fa-solid fa-landmark fa-xl fa-fw"></i></div>
+          <p>Iconic Cities</p>
+      </div>
+
+      <div class="filter">
+          <div><i class="fa-solid fa-mountain-sun fa-xl fa-fw"></i></div>
+          <p>Amazing Views</p>
+      </div>
+
+      <div class="filter">
+          <div><i class="fa-solid fa-umbrella-beach fa-xl fa-fw"></i></div>
+          <p>Beach</p>
+      </div>
+
+      <div class="filter">
+          <div><i class="fa-solid fa-campground fa-xl fa-fw"></i></div>
+          <p>Camping</p>
+      </div>
+      
+      <div class="filter">
+          <div><i class="fa-solid fa-cow fa-xl fa-fw"></i></div>
+          <p>Farm</p>
+      </div>
+
+      <div class="filter">
+          <div><i class="fa-solid fa-music fa-xl fa-fw"></i></div>
+          <p>Concerts</p>
+      </div>
+
+      <div class="filter">
+          <div><i class="fa-solid fa-hippo fa-xl fa-fw"></i></div>
+          <p>Zoo</p>
+      </div>
+
+      <div class="filter">
+          <div><i class="fa-solid fa-snowflake fa-xl fa-fw"></i></div>
+          <p>Arctic</p>
+      </div>
+
+      <div class="filter">
+          <div><i class="fa-solid fa-shuttle-space fa-xl fa-fw"></i></div>
+          <p>Crazy Stuffs</p>
+      </div>
+
+    
+      <div class="tax-toggle">
+        <div class="form-check-reverse form-switch">
+        <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+        <label class="form-check-label" for="switchCheckDefault">Display total after taxes &nbsp; &nbsp; </label>
+        </div>
+      </div>
+      
+
+  </div> 
+
+
+    <!--Cards of the listings-->
+  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">                                   <!--We have made a div called row such that we can keep three listings in a row-->
+    <% for(let Listings of allListings){ %>
+      <a href="/listings/<%= Listings._id %>" class="anchor"> 
+       <div class="card col listing-card">
+        <img src="<%= Listings.image.url %>" class="card-img-top" alt="listing_image" style="height:20rem">
+          <div class="card-img-overlay"></div>           <!--The overlay tag helps us to write over the images and it is also used to give effects to-->
+       <div class="card-body">
+         <p class="card-text">
+          <b> <%= Listings.title %> </b> 
+          <br>
+          Price: <%= Listings.price.toLocaleString("en-IN") %>/ per Night   <!--With Listings.price.toLocaleString("en-IN") we can format the price according to Indian Rupee standards-->
+          <i class="tax-info"> &nbsp; &nbsp; +18% GST </i>
+         </p>
+       </div>
+  </div> 
+  </a>   
+     <% } %>
+     </div>
+ 
+
+     <script>
+      let taxswitch = document.getElementById('switchCheckDefault');   //Using Event listeners
+        taxswitch.addEventListener('click', () =>{
+          let taxinfo = document.getElementsByClassName('tax-info');       
+        
+        for(info of taxinfo){                        //Here we had to implement a loop because there are multiple elements inside that object tax-info.
+          if(taxswitch.checked){
+            info.style.display = "inline";           //why inline? because we want it to be in the same line as the price.
+          }
+          else
+          info.style.display = "none";                
+        }
+        });
+
+     </script>
+
+
+
+ 
+
+
+
+
+
+
+<!-- <ul>
+   <% for(let Listings of allListings){ %>
+    <li> <a href="/listings/<%= Listings._id %>"> <%= Listings.title %> </a></li>
+     <% } %>
+</ul> -->
+
+</body>
+

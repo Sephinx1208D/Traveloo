@@ -1,0 +1,61 @@
+<% layout("/layouts/boilerplate.ejs") %>    <!--Here we have required the ejs-mate template-->
+
+<div class="row">
+    <div class="col-md-8 offset-2">
+        <br>
+      
+     <h3>Edit the listing</h3><br>
+
+    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">  <!--Here we have also implemented novalidate its just to restrict the browser validations and we added a class called needs-validation which is a bootstrap class for implemeting form validations for which we have to require the js code-->        <!--Here we are giving action method as PUT as updation is always a put method, normally we can only pass GET or POST requests, thats why we have to pass PUT method differently with a query-->
+
+       <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input name="listings[title]" value="<%= listing.title %>" type="text" class="form-control" required>         <!--Inside the new.ejs when we first made the this form we used placeholders and stuff, but in this case when we want to edit and upddate the value we want the values to be there to edit, that's why we use "value" in html to show the value that we have inputted before-->
+        <div class="valid-feedback">That's a Catchy Title</div>
+       </div>
+        
+       <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="listings[description]" class="form-control" required><%= listing.description %></textarea>     <!--Textarea does not support value -->
+        <div class="invalid-feedback">Hey enter a Short Description</div>
+       </div><br>
+        
+       <div class="mb-3 img-thumbnail text-center">   
+        <label for="image" class="form-label">Current Image</label><br><br>                      
+        <img src="<%= OriginalImageUrl %>" class="img-preview mx-auto d-block">           <!--Here we have created a image preview for our edit page where to show the image we use listing.img.url // but then we replaced it with OriginalImageUrl beacuse we have used the cloudinary property to make changes in the url which will result in decrease in the quality of the image-->
+       </div><br>
+
+
+       <div class="mb-3 upload">
+        <label for="image" class="form-label">Upload new Image</label>
+        <input id="image" name="listings[image]"  type="file" class="form-control" >   <!--Here we have added an onchange event to preview the image when we select a new image-->
+       </div>
+          
+         <div class="row">
+            <div class="mb-3 col-4">
+            <label for="price" class="form-label">Price</label>
+            <input name="listings[price]" value="<%= listing.price %>" type="number" class="form-control" required>
+            <div class="invalid-feedback">Enter a valid Price</div>
+            </div>
+        
+            <div class="mb-3 col-8">
+            <label for="country" class="form-label">Country</label>
+            <input name="listings[country]" value="<%= listing.country %>" type="text" class="form-control" required>
+            <div class="invalid-feedback">Enter the Country buddy</div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input name="listings[location]" value="<%= listing.location %>" placeholder="Enter Location" type="text" class="form-control" required>
+            <div class="invalid-feedback">Don't you forget the location</div>
+          </div>
+
+        <button class="btn btn-update">Update</button><br><br>
+
+    </form>
+   
+
+    </div>
+</div>
+

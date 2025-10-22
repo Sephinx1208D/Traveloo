@@ -1,0 +1,25 @@
+<% layout("/layouts/boilerplate.ejs") %>   <!--Here we have required the ejs-mate template-->
+
+<div class="row mt-3">
+    <div class="col-6 offset-3">
+    <body>
+       <h2>Login to Traveloo</h2><br />
+       <form action="/login" method="POST">
+          
+        <div class="mb-3 mt-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username"  name="username" required>
+            <div class="invalid-feedback">Enter your Username buddy!</div>
+        </div>
+
+        <div class="mb-3 mt-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password"  name="password" required>
+            <div class="invalid-feedback">Enter your Password buddy!</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary login-btn">Login</button>
+       </form>
+    </body>
+    </div> 
+</div>

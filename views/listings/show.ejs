@@ -1,0 +1,119 @@
+<% layout("/layouts/boilerplate.ejs") %>  
+
+<div class="row mt-3">
+    <div class="col-8 offset-3">
+        <body>                                     <!--We ended the column div here to just apply the css to onlt the listing details part-->
+    <h3> <%= listing.title %> </h3><br>
+        </div>
+
+    <div class="card listing-card col-6 offset-3">                                                                      <!--We have created this to display the image-->
+         <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing_img"><br>
+        <div class="card-body"><br>
+            <p class="card-text">Owned by <i><%= (listing.owner && listing.owner.username) ? listing.owner.username : "Unknown" %></i></p>
+
+           <p class="card-text"> <%= listing.description %> </p>
+           <p class="card-text">Price: &#8377; <%= listing.price.toLocaleString("en-IN") %> </p>      <!--By using .toLocaleString("en-IN") we are converting the number into a string while adding commas according to indian standard-->
+           <p class="card-text">Location: <%= listing.location %> </p>
+           <p class="card-text">Country: <%= listing.country %> </p>
+           
+        </div>
+    </div>
+    <br>
+
+    <% if (currentUser && currentUser._id.equals(listing.owner._id)) { %>           <!--The above condition checks if the listing has an owner and if the current user is the owner of the listing. If both conditions are true, it displays the Edit and Delete buttons. This ensures that only the owner of the listing can see and interact with these buttons.-->
+    <div class="btns">
+            <a href="/listings/<%= listing._id %>/edit" class="btn dark-btn col-1 offset-3 edit-btn">Edit</a>
+
+          <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">      <!--The following form is used to delete a specific listing-->
+          <button class="btn dark-btn offset-3 delete-btn">Delete</button>
+          </form>
+    </div>
+    <% } %>
+    <div class="col-6 offset-3 mb-3 mt-3"> <hr> </div>
+
+
+    <!--It is the review section-->
+
+    <div class="col-6 offset-3 mb-3 mt-3">
+        <% if(currentUser) { %>
+        <h4>Leave a Review</h4>
+        <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
+
+           
+         <div class="mb-3 mt-3">
+            <label for="rating" class="form-label">Rating:</label>
+            <fieldset class="starability-heartbeat">
+            <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value=1 checked aria-label="No rating." />
+            <input type="radio" id="first-rate1" name="review[rating]" value=1 />
+            <label for="first-rate1" title="Terrible">1 star</label>
+            <input type="radio" id="first-rate2" name="review[rating]" value=2 />
+            <label for="first-rate2" title="Not good">2 stars</label>
+            <input type="radio" id="first-rate3" name="review[rating]" value=3 />
+            <label for="first-rate3" title="Average">3 stars</label>
+            <input type="radio" id="first-rate4" name="review[rating]" value=4 />
+            <label for="first-rate4" title="Very good">4 stars</label>
+            <input type="radio" id="first-rate5" name="review[rating]" value=5 />
+            <label for="first-rate5" title="Amazing">5 stars</label>
+            </fieldset>
+        </div>   
+
+            <div class="mb-3 mt-3" >
+                <label for="review[comment]" class="form-label">Comment:</label>
+                <textarea id="comment" name="review[comment]" cols="30" rows="5" class="form-control" required></textarea>
+                <div class="invalid-feedback">Enter the Comment buddy</div>
+            </div>
+        <br>
+        <button type="submit" class="btn dark-btn review-btn">Submit</button>
+    </form>
+    <hr>
+        <% } %>
+        
+
+            <h2><b>All Reviews</b></h2>
+            <!--Here we are displaying all the reviews of a listing-->
+
+            <div class="row mt-3 mb-3">
+            <% for(let review of listing.reviews) { %>
+                   <div class="card col-5 mb-3 ms-2">
+                    <div class="card-body review-card">
+                        <h5 class="card-title"> @<%= review.author.username %></h5>
+                        <p class="card-text"><%= review.comment %></p>
+                        <p class="starability-result" data-rating="<%= review.rating %>"> </p>        <!--By using starability we implement static stars by passing review.rating inside data-rating.-->
+
+                        <% if(currentUser && currentUser._id.equals(review.author._id)) { %>
+                        <form class="btn" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST">
+                            <button class="btn btn-dark btn-sm">Delete</button>
+                        </form>
+                        <% } %>
+                    </div>
+                   </div>
+                <% } %>
+            </div>
+
+            
+
+
+
+
+
+          <!-- <h4>All Reviews</h4>                                                 -Over here we have implemented a for look as before if we just  <%= //reviews.listing %> It will just print the objects of each review but if we do it with a loop we can systematically display each review's details using ul and li tags but it was just for checking now we create the actual card using bootstrap-->
+          <!-- <ul> -->
+          <!-- <% for(let review of listing.reviews) { %> -->
+              <!-- <li><%= review.comment %>, <%= review.rating %> Stars</li> -->
+          <!-- <% } %> -->
+          <!-- </ul> -->
+
+    </div>
+
+  </body>
+
+</div>
+
+
+ <!-- <ul> -->
+        <!-- <li> <%= listing.title %> </li> -->
+         <!-- <li> <%= listing.description %> </li> -->
+         <!-- <li> &#8377; <%= listing.price.toLocaleString("en-IN") %> </li>      By using .toLocaleString("en-IN") we are converting the number into a string while adding commas according to indian standard -->
+         <!-- <li> <%= listing.location %> </li> -->
+         <!-- <li> <%= listing.country %> </li> -->
+ <!-- </ul>  -->

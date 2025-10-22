@@ -1,0 +1,40 @@
+<% layout("/layouts/boilerplate.ejs") %>   <!--Here we have required the ejs-mate template-->
+
+<div class="row mt-3">
+    <div class="col-6 offset-3">
+<body>
+      <form action="/signup" method="POST" novalidate class="needs-validation">
+        <h2>Sign up on Traveloo</h2><br>
+
+        <div class="mb-3 mt-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username"  name="username" required>
+            <div class="invalid-feedback">Enter the Username buddy</div>
+        </div>
+
+        <div class="mb-3 mt-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email"  name="email" required>
+            <div class="invalid-feedback">Enter the Email buddy</div>
+        </div>
+
+        <div class="mb-3 mt-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password"  name="password" required>
+            <div class="invalid-feedback">Enter the Password buddy</div>
+        </div>
+
+        <div class="mb-3 mt-3">
+            <label for="confirmpassword" class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" id="confirmpassword"  name="confirmpassword" required>
+            <div class="invalid-feedback">Confirm your Password buddy</div>
+        </div>
+
+
+            <button type="submit" class="btn dark-btn signup-btn">Sign Up</button>
+        
+
+      </form>
+</body>
+    </div>
+</div>
